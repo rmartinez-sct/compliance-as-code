@@ -2,17 +2,20 @@
 
 {{{ bash_instantiate_variables("var_accounts_tmout") }}}
 
-# Archivos a limpiar
-target_files="/etc/profile /etc/bashrc /etc/profile.d/*.sh"
-
-# Comentar cualquier TMOUT activo en todos los archivos, EXCEPTO en nuestro timeout.sh
-for f in $target_files; do
+# Eliminar cualquier configuración activa de TMOUT en otros archivos
+for f in /etc/profile /etc/bashrc /etc/bash.bashrc /etc/profile.d/*.sh; do
     if [ -f "$f" ] && [ "$f" != "/etc/profile.d/timeout.sh" ]; then
-        if grep --silent '^[^#]*TMOUT' "$f"; then
-            sed -i 's/^\([^#]*TMOUT\)/#\1/g' "$f"
+        if grep -qE '^[^#]*\bTMOUT\b' "$f"; then
+            sed -i '/^[^#]*\bTMOUT\b/d' "$f"
         fi
     fi
 done
 
-# Crear el archivo maestro con el valor exacto
-echo -e "# Enforced by CIS\ntypeset -xr TMOUT=$var_accounts_tmout" > /etc/profile.d/timeout.sh
+# Crear/sobrescribir el archivo maestro con el formato exacto
+cat << EOF > /etc/profile.d/timeout.sh
+TMOUT=$var_accounts_tmout
+readonly TMOUT
+export TMOUT
+EOF
+
+chmod 0644 /etc/profile.d/timeout.sh

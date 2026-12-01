@@ -41,6 +41,7 @@ selections:
     - bios_enable_execution_restrictions
     #- grub2_enable_apparmor
     - custom_grub2_enable_apparmor
+    #- custom_grub2_cfg_enable_apparmor
     #- banner_etc_issue
     - custom_banner_etc_issue_rsi
     - custom_banner_etc_issue_net
@@ -97,6 +98,7 @@ selections:
     - sshd_use_strong_ciphers
     #- sshd_use_strong_kex
     - custom_sshd_use_strong_kex
+    - custom_sshd_include_config_d
     #- sshd_set_idle_timeout
     - custom_sshd_set_idle_timeout
     - custom_sshd_set_keepalive_max
@@ -126,6 +128,7 @@ selections:
     - accounts_minimum_age_login_defs
     - accounts_password_all_shadowed
     - no_password_auth_for_systemaccounts
+    - custom_system_accounts_nologin_suse
     #- no_duplicate_uids
     - custom_no_duplicate_uids_suse
     - ensure_shadow_group_empty
@@ -153,4 +156,5 @@ selections:
     - custom_file_ownership_home_directories_suse
     - custom_sshd_disable_rsa_authentication
     - zz_custom_pam_enforce_order
-
+    - custom_pam_login_try_first_pass_suse
+    - aa_custom_nscd_disable_passwd_group_cache

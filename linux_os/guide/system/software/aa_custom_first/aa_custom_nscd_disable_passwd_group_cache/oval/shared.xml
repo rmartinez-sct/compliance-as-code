@@ -1,0 +1,38 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Ensure enable-cache is set to no for passwd and group in /etc/nscd.conf.") }}}
+    <criteria operator="AND">
+      <criterion test_ref="test_custom_nscd_disable_passwd_cache" comment="enable-cache passwd is set to no in /etc/nscd.conf"/>
+      <criterion test_ref="test_custom_nscd_disable_group_cache" comment="enable-cache group is set to no in /etc/nscd.conf"/>
+    </criteria>
+  </definition>
+
+  <!-- 1. enable-cache passwd no -->
+  <ind:textfilecontent54_test check="all" check_existence="at_least_one_exists" id="test_custom_nscd_disable_passwd_cache" version="1" comment="Check enable-cache passwd is set to no">
+    <ind:object object_ref="obj_custom_nscd_passwd_cache"/>
+    <ind:state state_ref="state_custom_nscd_cache_no"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_nscd_passwd_cache" version="1">
+    <ind:filepath>/etc/nscd.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*enable-cache\s+passwd\s+(\S+)\s*(?:#.*)?$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 2. enable-cache group no -->
+  <ind:textfilecontent54_test check="all" check_existence="at_least_one_exists" id="test_custom_nscd_disable_group_cache" version="1" comment="Check enable-cache group is set to no">
+    <ind:object object_ref="obj_custom_nscd_group_cache"/>
+    <ind:state state_ref="state_custom_nscd_cache_no"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_nscd_group_cache" version="1">
+    <ind:filepath>/etc/nscd.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*enable-cache\s+group\s+(\S+)\s*(?:#.*)?$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- Estado compartido: el valor debe ser exactamente "no" -->
+  <ind:textfilecontent54_state id="state_custom_nscd_cache_no" version="1">
+    <ind:subexpression datatype="string" operation="equals">no</ind:subexpression>
+  </ind:textfilecontent54_state>
+</def-group>

@@ -1,0 +1,20 @@
+documentation_complete: true
+
+title: 'Configure /var/log permissions in /usr/lib/tmpfiles.d/var.conf (Custom)'
+
+description: |-
+    Ensure that <tt>/usr/lib/tmpfiles.d/var.conf</tt> contains active (uncommented)
+    entries with <tt>0640</tt> permissions for <tt>/var/log/*</tt>,
+    <tt>/var/log/wtmp</tt>, <tt>/var/log/btmp</tt>, and <tt>/var/log/lastlog</tt>.
+
+rationale: |-
+    Enforcing restrictive default permissions (<tt>0640</tt>) on log files via
+    <tt>systemd-tmpfiles</tt> prevents unauthorized access to system logs.
+
+severity: medium
+
+ocil_clause: 'any required /var/log entry is missing, commented, or does not use 0640 in /usr/lib/tmpfiles.d/var.conf'
+
+ocil: |-
+    Run the following command to verify all four entries are active and set to <tt>0640</tt>:
+    <pre>$ grep -E '^\s*f\s+/var/log/(\*|wtmp|btmp|lastlog)\s+' /usr/lib/tmpfiles.d/var.conf</pre>

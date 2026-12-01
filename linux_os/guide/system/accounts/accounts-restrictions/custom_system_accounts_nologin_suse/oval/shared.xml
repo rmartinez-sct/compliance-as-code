@@ -1,0 +1,41 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Ensure system accounts are non-login.") }}}
+    <criteria>
+      <criterion test_ref="test_custom_system_accounts_nologin_suse" comment="No system accounts have an interactive login shell"/>
+    </criteria>
+  </definition>
+
+  <!-- Pasa si NO existe ninguna cuenta que cumpla las condiciones de incumplimiento -->
+  <unix:password_test check="all" check_existence="none_exist" id="test_custom_system_accounts_nologin_suse" version="1" comment="Check that no system accounts have an interactive shell">
+    <unix:object object_ref="obj_custom_system_accounts_interactive_suse"/>
+  </unix:password_test>
+
+  <!-- Selecciona cuentas excluyendo root, sync, shutdown, halt y entradas NIS (+) -->
+  <unix:password_object id="obj_custom_system_accounts_interactive_suse" version="1">
+    <unix:username operation="pattern match">^(?!(?:root|sync|shutdown|halt)$)[^+].*$</unix:username>
+    <filter action="include">state_custom_system_account_uid_lt_min_suse</filter>
+    <filter action="exclude">state_custom_system_account_nologin_shell_suse</filter>
+  </unix:password_object>
+
+  <!-- Incluye solo cuentas con UID menor que UID_MIN -->
+  <unix:password_state id="state_custom_system_account_uid_lt_min_suse" version="1">
+    <unix:user_id datatype="int" operation="less than" var_ref="var_custom_uid_min_suse"/>
+  </unix:password_state>
+
+  <!-- Excluye las que ya tienen una shell no interactiva válida -->
+  <unix:password_state id="state_custom_system_account_nologin_shell_suse" version="1">
+    <unix:login_shell operation="pattern match">^(/usr)?/(sbin/nologin|bin/false)$</unix:login_shell>
+  </unix:password_state>
+
+  <!-- Lee UID_MIN dinámicamente desde /etc/login.defs -->
+  <ind:textfilecontent54_object id="obj_custom_login_defs_uid_min_suse" version="1">
+    <ind:filepath>/etc/login.defs</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*UID_MIN\s+([0-9]+)\b</ind:pattern>
+    <ind:instance datatype="int" operation="equals">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <local_variable id="var_custom_uid_min_suse" datatype="int" version="1" comment="UID_MIN value from /etc/login.defs">
+    <object_component object_ref="obj_custom_login_defs_uid_min_suse" item_field="subexpression"/>
+  </local_variable>
+</def-group>

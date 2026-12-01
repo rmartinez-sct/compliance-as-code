@@ -1,0 +1,20 @@
+documentation_complete: true
+
+title: 'Ensure pam_unix.so in /etc/pam.d/login uses try_first_pass'
+
+description: |-
+    All <tt>auth required pam_unix.so</tt> entries in <tt>/etc/pam.d/login</tt>
+    must include the <tt>try_first_pass</tt> option.
+
+rationale: |-
+    Using <tt>try_first_pass</tt> ensures that <tt>pam_unix.so</tt> attempts to
+    use a password already provided by a previous PAM module before prompting
+    the user again, keeping authentication behavior consistent.
+
+severity: medium
+
+ocil_clause: 'any auth required pam_unix.so line in /etc/pam.d/login is missing try_first_pass'
+
+ocil: |-
+    Run the following command and verify no output is returned:
+    <pre>$ grep -En '^\s*auth\s+required\s+pam_unix\.so' /etc/pam.d/login | grep -Ev '\btry_first_pass\b'</pre>

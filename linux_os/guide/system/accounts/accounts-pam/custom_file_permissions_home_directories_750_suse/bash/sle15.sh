@@ -5,12 +5,12 @@
 # disruption = low
 
 while IFS=: read -r user pass uid gid info home shell; do
-    # Ignorar usuarios excluidos y UID 0
+    # Ignorar usuarios excluidos (se incluye root / UID 0)
     case "$user" in
-        root|halt|sync|shutdown) continue ;;
+        halt|sync|shutdown) continue ;;
     esac
     case "$uid" in
-        ''|0|*[!0-9]*) continue ;;
+        ''|*[!0-9]*) continue ;;
     esac
 
     # Ignorar shells no interactivos
@@ -18,7 +18,8 @@ while IFS=: read -r user pass uid gid info home shell; do
         ''|/usr/sbin/nologin|/usr/bin/false|/sbin/nologin|/bin/false) continue ;;
     esac
 
-    # Quitar barra final si la hubiera (sin vaciar "/")
+    # Excluir explícitamente "/" y quitar barra final si la hubiera
+    [ "$home" = "/" ] && continue
     home="${home%/}"
     [ -z "$home" ] && continue
 

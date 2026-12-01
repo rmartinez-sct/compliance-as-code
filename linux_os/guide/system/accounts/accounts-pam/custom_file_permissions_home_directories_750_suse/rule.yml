@@ -3,7 +3,7 @@ documentation_complete: true
 title: 'Ensure Interactive Users Home Directories Have 0750 Permissions or More Restrictive'
 
 description: |-
-    The home directory of every local interactive user (UID other than 0,
+    The home directory of every local interactive user (including <tt>root</tt>,
     excluding <tt>halt</tt>, <tt>sync</tt>, and <tt>shutdown</tt>, and with a
     shell other than <tt>/usr/sbin/nologin</tt>, <tt>/usr/bin/false</tt>,
     <tt>/sbin/nologin</tt>, or <tt>/bin/false</tt>) must have permissions of
@@ -18,8 +18,8 @@ rationale: |-
 
 severity: medium
 
-ocil_clause: 'any local interactive user home directory has permissions more permissive than 0750'
+ocil_clause: 'any local interactive user home directory (including /root) has permissions more permissive than 0750'
 
 ocil: |-
     Run the following command. Any directory printed has permissions more permissive than 0750:
-    <pre>$ awk -F: '($1 !~ /^(root|halt|sync|shutdown)$/ &amp;&amp; $3 != 0 &amp;&amp; $6 != "/" &amp;&amp; $7 !~ /^(\/usr)?\/(sbin\/nologin|bin\/false)$/) { print $6 }' /etc/passwd | sort -u | while read -r dir; do [ -d "$dir" ] &amp;&amp; [ ! -L "$dir" ] &amp;&amp; find "$dir" -maxdepth 0 -perm /0027; done</pre>
+    <pre>$ awk -F: '($1 !~ /^(halt|sync|shutdown)$/ &amp;&amp; $6 != "/" &amp;&amp; $7 !~ /^(\/usr)?\/(sbin\/nologin|bin\/false)$/) { print $6 }' /etc/passwd | sort -u | while read -r dir; do [ -d "$dir" ] &amp;&amp; [ ! -L "$dir" ] &amp;&amp; find "$dir" -maxdepth 0 -perm /0027; done</pre>

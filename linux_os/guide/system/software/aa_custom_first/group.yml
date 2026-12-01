@@ -1,0 +1,6 @@
+documentation_complete: true
+
+title: 'Custom Pre-Execution Rules'
+
+description: |-
+    Custom rules that must be evaluated and remediated first in the benchmark.

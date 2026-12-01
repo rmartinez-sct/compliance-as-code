@@ -106,3 +106,4 @@ selections:
     - file_permissions_home_directories
     - accounts_user_interactive_home_directory_exists
     - no_shelllogin_for_systemaccounts
+    - custom_tmpfiles_var_log_permissions

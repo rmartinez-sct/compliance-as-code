@@ -1,28 +1,51 @@
 <def-group>
   <definition class="compliance" id="{{{ rule_id }}}" version="1">
-    {{{ oval_metadata("Checks interactive shell timeout is exactly var_accounts_tmout and centralized") }}}
+    {{{ oval_metadata("Checks interactive shell timeout is set in three lines (TMOUT, readonly TMOUT, export TMOUT) and centralized in /etc/profile.d/timeout.sh") }}}
     <criteria operator="AND">
-      <criterion comment="TMOUT value in timeout.sh is exactly var_accounts_tmout" test_ref="test_exact_tmout_timeout_sh" />
+      <criterion comment="TMOUT value in timeout.sh is exactly var_accounts_tmout" test_ref="test_exact_tmout_value_timeout_sh" />
+      <criterion comment="readonly TMOUT is present in timeout.sh" test_ref="test_readonly_tmout_timeout_sh" />
+      <criterion comment="export TMOUT is present in timeout.sh" test_ref="test_export_tmout_timeout_sh" />
       <criterion comment="No active TMOUT in /etc/profile" test_ref="test_no_tmout_etc_profile" />
       <criterion comment="No active TMOUT in /etc/bashrc" test_ref="test_no_tmout_etc_bashrc" />
+      <criterion comment="No active TMOUT in /etc/bash.bashrc" test_ref="test_no_tmout_etc_bash_bashrc" />
       <criterion comment="No active TMOUT in other profile.d scripts" test_ref="test_no_tmout_other_profiled" />
     </criteria>
   </definition>
 
-  <!-- 1. Comprobar que en timeout.sh está el valor exacto -->
-  <ind:textfilecontent54_test id="test_exact_tmout_timeout_sh" check="all" check_existence="all_exist" version="1" comment="Exact TMOUT in timeout.sh">
-    <ind:object object_ref="obj_exact_tmout_timeout_sh" />
+  <!-- 1a. Comprobar que en timeout.sh está exactamente una vez: TMOUT=<var_accounts_tmout> -->
+  <ind:textfilecontent54_test id="test_exact_tmout_value_timeout_sh" check="all" check_existence="only_one_exists" version="1" comment="Exact TMOUT value in timeout.sh">
+    <ind:object object_ref="obj_exact_tmout_value_timeout_sh" />
     <ind:state state_ref="state_exact_tmout" />
   </ind:textfilecontent54_test>
-  <ind:textfilecontent54_object id="obj_exact_tmout_timeout_sh" version="1">
+  <ind:textfilecontent54_object id="obj_exact_tmout_value_timeout_sh" version="1">
     <ind:filepath>/etc/profile.d/timeout.sh</ind:filepath>
-    <ind:pattern operation="pattern match">^[\s]*(?:typeset|declare)[\s]+-xr[\s]+TMOUT=([\d]+).*$</ind:pattern>
+    <ind:pattern operation="pattern match">^[\s]*TMOUT=([\d]+)[\s]*$</ind:pattern>
     <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
   </ind:textfilecontent54_object>
-  
+
   <ind:textfilecontent54_state id="state_exact_tmout" version="1">
     <ind:subexpression datatype="int" operation="equals" var_check="all" var_ref="var_accounts_tmout" />
   </ind:textfilecontent54_state>
+
+  <!-- 1b. Comprobar que en timeout.sh está: readonly TMOUT -->
+  <ind:textfilecontent54_test id="test_readonly_tmout_timeout_sh" check="all" check_existence="only_one_exists" version="1" comment="readonly TMOUT in timeout.sh">
+    <ind:object object_ref="obj_readonly_tmout_timeout_sh" />
+  </ind:textfilecontent54_test>
+  <ind:textfilecontent54_object id="obj_readonly_tmout_timeout_sh" version="1">
+    <ind:filepath>/etc/profile.d/timeout.sh</ind:filepath>
+    <ind:pattern operation="pattern match">^[\s]*readonly[\s]+TMOUT[\s]*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 1c. Comprobar que en timeout.sh está: export TMOUT -->
+  <ind:textfilecontent54_test id="test_export_tmout_timeout_sh" check="all" check_existence="only_one_exists" version="1" comment="export TMOUT in timeout.sh">
+    <ind:object object_ref="obj_export_tmout_timeout_sh" />
+  </ind:textfilecontent54_test>
+  <ind:textfilecontent54_object id="obj_export_tmout_timeout_sh" version="1">
+    <ind:filepath>/etc/profile.d/timeout.sh</ind:filepath>
+    <ind:pattern operation="pattern match">^[\s]*export[\s]+TMOUT[\s]*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
 
   <!-- 2. Asegurar que NO existe TMOUT activo en /etc/profile -->
   <ind:textfilecontent54_test id="test_no_tmout_etc_profile" check="all" check_existence="none_exist" version="1" comment="No TMOUT in /etc/profile">
@@ -30,7 +53,7 @@
   </ind:textfilecontent54_test>
   <ind:textfilecontent54_object id="obj_no_tmout_etc_profile" version="1">
     <ind:filepath>/etc/profile</ind:filepath>
-    <ind:pattern operation="pattern match">^[^#]*TMOUT.*$</ind:pattern>
+    <ind:pattern operation="pattern match">^[^#]*\bTMOUT\b.*$</ind:pattern>
     <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
   </ind:textfilecontent54_object>
 
@@ -40,18 +63,28 @@
   </ind:textfilecontent54_test>
   <ind:textfilecontent54_object id="obj_no_tmout_etc_bashrc" version="1">
     <ind:filepath>/etc/bashrc</ind:filepath>
-    <ind:pattern operation="pattern match">^[^#]*TMOUT.*$</ind:pattern>
+    <ind:pattern operation="pattern match">^[^#]*\bTMOUT\b.*$</ind:pattern>
     <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
   </ind:textfilecontent54_object>
 
-  <!-- 4. Asegurar que NO existe TMOUT activo en otros scripts .sh (excluyendo timeout.sh) -->
+  <!-- 4. Asegurar que NO existe TMOUT activo en /etc/bash.bashrc (SLES) -->
+  <ind:textfilecontent54_test id="test_no_tmout_etc_bash_bashrc" check="all" check_existence="none_exist" version="1" comment="No TMOUT in /etc/bash.bashrc">
+    <ind:object object_ref="obj_no_tmout_etc_bash_bashrc" />
+  </ind:textfilecontent54_test>
+  <ind:textfilecontent54_object id="obj_no_tmout_etc_bash_bashrc" version="1">
+    <ind:filepath>/etc/bash.bashrc</ind:filepath>
+    <ind:pattern operation="pattern match">^[^#]*\bTMOUT\b.*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 5. Asegurar que NO existe TMOUT activo en otros scripts .sh (excluyendo timeout.sh) -->
   <ind:textfilecontent54_test id="test_no_tmout_other_profiled" check="all" check_existence="none_exist" version="1" comment="No TMOUT in other .sh">
     <ind:object object_ref="obj_no_tmout_other_profiled" />
   </ind:textfilecontent54_test>
   <ind:textfilecontent54_object id="obj_no_tmout_other_profiled" version="1">
     <ind:path>/etc/profile.d</ind:path>
     <ind:filename operation="pattern match">^(?!timeout\.sh$).*\.sh$</ind:filename>
-    <ind:pattern operation="pattern match">^[^#]*TMOUT.*$</ind:pattern>
+    <ind:pattern operation="pattern match">^[^#]*\bTMOUT\b.*$</ind:pattern>
     <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
   </ind:textfilecontent54_object>
 

@@ -1,0 +1,20 @@
+documentation_complete: true
+
+title: 'Ensure system accounts are non-login'
+
+description: |-
+    System accounts (accounts with a UID below <tt>UID_MIN</tt> defined in
+    <tt>/etc/login.defs</tt>) are used to manage services and processes, and
+    should not allow interactive login.
+
+rationale: |-
+    Preventing system accounts from having an interactive shell reduces the
+    attack surface if a service account is compromised.
+
+severity: medium
+
+ocil_clause: 'any system account has an interactive login shell'
+
+ocil: |-
+    Run the following command and verify no output is returned:
+    <pre>$ awk -F: '($1!~/^(root|sync|shutdown|halt|\+)/ &amp;&amp; $3&lt;'"$(awk '/^\s*UID_MIN/{print $2}' /etc/login.defs)"' &amp;&amp; $7!~/^(\/usr)?\/(sbin\/nologin|bin\/false)$/) {print}' /etc/passwd</pre>

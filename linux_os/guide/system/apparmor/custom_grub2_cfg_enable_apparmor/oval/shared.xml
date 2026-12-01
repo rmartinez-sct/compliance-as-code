@@ -1,0 +1,63 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Ensure AppArmor is enabled in /etc/default/grub and /boot/grub2/grub.cfg", rule_title=rule_title) }}}
+    <criteria operator="AND">
+      <!-- Comprobaciones en /etc/default/grub -->
+      <criterion test_ref="test_custom_default_grub_apparmor_enabled" comment="apparmor=1 is set in GRUB_CMDLINE_LINUX in /etc/default/grub" />
+      <criterion test_ref="test_custom_default_grub_apparmor_set" comment="security=apparmor is set in GRUB_CMDLINE_LINUX in /etc/default/grub" />
+      <!-- Comprobaciones en TODAS las líneas linux de /boot/grub2/grub.cfg -->
+      <criterion test_ref="test_custom_grubcfg_apparmor_enabled" comment="apparmor=1 is set on all linux lines in /boot/grub2/grub.cfg" />
+      <criterion test_ref="test_custom_grubcfg_apparmor_set" comment="security=apparmor is set on all linux lines in /boot/grub2/grub.cfg" />
+    </criteria>
+  </definition>
+
+  <!-- 1. Objeto y estados para /etc/default/grub (GRUB_CMDLINE_LINUX) -->
+  <ind:textfilecontent54_object id="obj_custom_default_grub_cmdline" version="1">
+    <ind:filepath datatype="string">/etc/default/grub</ind:filepath>
+    <ind:pattern operation="pattern match" datatype="string">^\s*GRUB_CMDLINE_LINUX=(?:"([^"]*)"|'([^']*)'|(\S+))\s*(?:#.*)?$</ind:pattern>
+    <ind:instance datatype="int">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <ind:textfilecontent54_state id="state_custom_default_grub_apparmor_enabled" version="1">
+    <ind:text operation="pattern match" datatype="string">^\s*GRUB_CMDLINE_LINUX=.*\bapparmor=1\b.*$</ind:text>
+  </ind:textfilecontent54_state>
+
+  <ind:textfilecontent54_state id="state_custom_default_grub_apparmor_set" version="1">
+    <ind:text operation="pattern match" datatype="string">^\s*GRUB_CMDLINE_LINUX=.*\bsecurity=apparmor\b.*$</ind:text>
+  </ind:textfilecontent54_state>
+
+  <ind:textfilecontent54_test check="all" check_existence="only_one_exists" id="test_custom_default_grub_apparmor_enabled" version="1" comment="apparmor=1 in GRUB_CMDLINE_LINUX">
+    <ind:object object_ref="obj_custom_default_grub_cmdline" />
+    <ind:state state_ref="state_custom_default_grub_apparmor_enabled" />
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_test check="all" check_existence="only_one_exists" id="test_custom_default_grub_apparmor_set" version="1" comment="security=apparmor in GRUB_CMDLINE_LINUX">
+    <ind:object object_ref="obj_custom_default_grub_cmdline" />
+    <ind:state state_ref="state_custom_default_grub_apparmor_set" />
+  </ind:textfilecontent54_test>
+
+  <!-- 2. Objeto y estados para TODAS las líneas linux en /boot/grub2/grub.cfg -->
+  <ind:textfilecontent54_object id="obj_custom_grubcfg_linux_lines" version="1">
+    <ind:filepath datatype="string">/boot/grub2/grub.cfg</ind:filepath>
+    <ind:pattern operation="pattern match" datatype="string">^\s*linux(?:efi)?\s+(?!.*\/boot\/memtest86\+\.bin).*$</ind:pattern>
+    <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <ind:textfilecontent54_state id="state_custom_grubcfg_apparmor_enabled" version="1">
+    <ind:text operation="pattern match" datatype="string">.*\bapparmor=1\b.*</ind:text>
+  </ind:textfilecontent54_state>
+
+  <ind:textfilecontent54_state id="state_custom_grubcfg_apparmor_set" version="1">
+    <ind:text operation="pattern match" datatype="string">.*\bsecurity=apparmor\b.*</ind:text>
+  </ind:textfilecontent54_state>
+
+  <ind:textfilecontent54_test check="all" check_existence="at_least_one_exists" id="test_custom_grubcfg_apparmor_enabled" version="1" comment="apparmor=1 on all linux entries in /boot/grub2/grub.cfg">
+    <ind:object object_ref="obj_custom_grubcfg_linux_lines" />
+    <ind:state state_ref="state_custom_grubcfg_apparmor_enabled" />
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_test check="all" check_existence="at_least_one_exists" id="test_custom_grubcfg_apparmor_set" version="1" comment="security=apparmor on all linux entries in /boot/grub2/grub.cfg">
+    <ind:object object_ref="obj_custom_grubcfg_linux_lines" />
+    <ind:state state_ref="state_custom_grubcfg_apparmor_set" />
+  </ind:textfilecontent54_test>
+</def-group>

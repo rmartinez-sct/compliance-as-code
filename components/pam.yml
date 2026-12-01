@@ -235,5 +235,9 @@ rules:
 - custom_sshd_set_idle_timeout
 - custom_no_files_or_dirs_ungroupowned_unowned_suse
 - zz_custom_pam_enforce_order
+- custom_grub2_cfg_enable_apparmor
+- custom_system_accounts_nologin_suse
+- custom_pam_login_try_first_pass_suse
+- custom_tmpfiles_var_log_permissions
 templates:
 - pam_options

@@ -1,0 +1,64 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Ensure /var/log/*, wtmp, btmp, and lastlog are active with 0640 permissions in /usr/lib/tmpfiles.d/var.conf") }}}
+    <criteria operator="AND">
+      <criterion test_ref="test_custom_tmpfiles_var_log_wildcard" comment="f /var/log/* is active with 0640 root root -"/>
+      <criterion test_ref="test_custom_tmpfiles_var_log_wtmp" comment="f /var/log/wtmp is active with 0640"/>
+      <criterion test_ref="test_custom_tmpfiles_var_log_btmp" comment="f /var/log/btmp is active with 0640"/>
+      <criterion test_ref="test_custom_tmpfiles_var_log_lastlog" comment="f /var/log/lastlog is active with 0640"/>
+    </criteria>
+  </definition>
+
+  <!-- 1. /var/log/* -->
+  <ind:textfilecontent54_test id="test_custom_tmpfiles_var_log_wildcard" check="all" check_existence="at_least_one_exists" version="1" comment="Check f /var/log/* 0640 root root -">
+    <ind:object object_ref="obj_custom_tmpfiles_var_log_wildcard"/>
+    <ind:state state_ref="state_custom_tmpfiles_perm_0640"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_tmpfiles_var_log_wildcard" version="1">
+    <ind:filepath>/usr/lib/tmpfiles.d/var.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*f\s+/var/log/\*\s+(\S+)\s+root\s+root\s+-\s*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 2. /var/log/wtmp -->
+  <ind:textfilecontent54_test id="test_custom_tmpfiles_var_log_wtmp" check="all" check_existence="at_least_one_exists" version="1" comment="Check f /var/log/wtmp 0640">
+    <ind:object object_ref="obj_custom_tmpfiles_var_log_wtmp"/>
+    <ind:state state_ref="state_custom_tmpfiles_perm_0640"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_tmpfiles_var_log_wtmp" version="1">
+    <ind:filepath>/usr/lib/tmpfiles.d/var.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*f\s+/var/log/wtmp\s+(\S+)\s+\S+\s+\S+\s+-\s*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 3. /var/log/btmp -->
+  <ind:textfilecontent54_test id="test_custom_tmpfiles_var_log_btmp" check="all" check_existence="at_least_one_exists" version="1" comment="Check f /var/log/btmp 0640">
+    <ind:object object_ref="obj_custom_tmpfiles_var_log_btmp"/>
+    <ind:state state_ref="state_custom_tmpfiles_perm_0640"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_tmpfiles_var_log_btmp" version="1">
+    <ind:filepath>/usr/lib/tmpfiles.d/var.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*f\s+/var/log/btmp\s+(\S+)\s+\S+\s+\S+\s+-\s*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- 4. /var/log/lastlog -->
+  <ind:textfilecontent54_test id="test_custom_tmpfiles_var_log_lastlog" check="all" check_existence="at_least_one_exists" version="1" comment="Check f /var/log/lastlog 0640">
+    <ind:object object_ref="obj_custom_tmpfiles_var_log_lastlog"/>
+    <ind:state state_ref="state_custom_tmpfiles_perm_0640"/>
+  </ind:textfilecontent54_test>
+
+  <ind:textfilecontent54_object id="obj_custom_tmpfiles_var_log_lastlog" version="1">
+    <ind:filepath>/usr/lib/tmpfiles.d/var.conf</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*f\s+/var/log/lastlog\s+(\S+)\s+\S+\s+\S+\s+-\s*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+
+  <!-- Estado compartido: permisos 0640 o 640 -->
+  <ind:textfilecontent54_state id="state_custom_tmpfiles_perm_0640" version="1">
+    <ind:subexpression datatype="string" operation="pattern match">^0?640$</ind:subexpression>
+  </ind:textfilecontent54_state>
+</def-group>

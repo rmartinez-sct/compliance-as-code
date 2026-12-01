@@ -10,5 +10,5 @@ fi
 # 2. Asegurar propietario y grupo root
 chown root:root "$FILE"
 
-# 3. Aplicar permisos estrictos 0640
-chmod 0640 "$FILE"
+# 3. Aplicar permisos estrictos 0600
+chmod 0600 "$FILE"

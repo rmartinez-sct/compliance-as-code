@@ -15,8 +15,8 @@ check_file() {
     curr_user=$(stat -c "%U" "$file" 2>/dev/null)
     curr_group=$(stat -c "%G" "$file" 2>/dev/null)
 
-    if [[ "$exp_perm" != *"$curr_perm" ]]; then
-        echo "FAIL Permisos: '$file' (Actual: $curr_perm, Esperado: $exp_perm)"
+    if [ -z "$curr_perm" ] || (( (8#$curr_perm & ~8#$exp_perm) != 0 )); then
+        echo "FAIL Permisos: '$file' (Actual: $curr_perm, Esperado: $exp_perm o más restrictivo)"
         FAIL=1
     fi
 

@@ -4,3 +4,4 @@ packages:
 rules:
 - package_glibc_installed
 - no_nis_in_nsswitch
+- aa_custom_nscd_disable_passwd_group_cache

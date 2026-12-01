@@ -1,0 +1,21 @@
+documentation_complete: true
+
+title: 'Ensure sshd_config Includes /etc/ssh/sshd_config.d/*.conf'
+
+description: |-
+    Ensure that <tt>/etc/ssh/sshd_config</tt> contains the directive
+    <tt>Include /etc/ssh/sshd_config.d/*.conf</tt> so that drop-in SSH
+    configuration files (such as strong Key Exchange algorithms) are loaded.
+
+rationale: |-
+    Without the <tt>Include /etc/ssh/sshd_config.d/*.conf</tt> directive,
+    drop-in security configurations placed under <tt>/etc/ssh/sshd_config.d/</tt>
+    are ignored by the SSH daemon.
+
+severity: medium
+
+ocil_clause: 'the Include /etc/ssh/sshd_config.d/*.conf directive is missing or commented out'
+
+ocil: |-
+    Run the following command to verify the directive is present:
+    <pre>$ grep -iE '^\s*Include\s+/etc/ssh/sshd_config\.d/\*\.conf(\s|$|#)' /etc/ssh/sshd_config</pre>

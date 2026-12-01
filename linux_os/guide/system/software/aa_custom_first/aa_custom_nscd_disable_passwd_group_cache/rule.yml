@@ -1,0 +1,19 @@
+documentation_complete: true
+
+title: 'Disable nscd Cache for passwd and group in /etc/nscd.conf (Custom)'
+
+description: |-
+    Ensure that <tt>enable-cache</tt> is set to <tt>no</tt> for both
+    <tt>passwd</tt> and <tt>group</tt> in <tt>/etc/nscd.conf</tt>.
+
+rationale: |-
+    Disabling nscd caching for passwd and group prevents stale user or group
+    information from interfering with account and permission checks.
+
+severity: medium
+
+ocil_clause: 'enable-cache for passwd or group is not set to no in /etc/nscd.conf'
+
+ocil: |-
+    Run the following command to verify both settings are set to <tt>no</tt>:
+    <pre>$ grep -E '^\s*enable-cache\s+(passwd|group)\s+' /etc/nscd.conf</pre>

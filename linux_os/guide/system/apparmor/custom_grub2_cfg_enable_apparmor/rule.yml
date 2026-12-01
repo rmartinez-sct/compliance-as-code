@@ -1,0 +1,24 @@
+documentation_complete: true
+
+title: 'Ensure AppArmor is Enabled in GRUB2 Configuration (Custom)'
+
+description: |-
+    Configure AppArmor to be enabled at boot time by adding
+    <tt>apparmor=1</tt> and <tt>security=apparmor</tt> to
+    <tt>GRUB_CMDLINE_LINUX</tt> in <tt>/etc/default/grub</tt>, and regenerate
+    <tt>/boot/grub2/grub.cfg</tt> so all kernel boot entries enforce them.
+
+rationale: |-
+    AppArmor must be enabled at boot time in your bootloader configuration to
+    ensure that the controls it provides are not overridden, including in
+    single-user or recovery boot entries.
+
+severity: medium
+
+ocil_clause: 'apparmor=1 or security=apparmor is missing in /etc/default/grub or in any linux line of /boot/grub2/grub.cfg'
+
+ocil: |-
+    Verify <tt>/etc/default/grub</tt> includes both parameters in <tt>GRUB_CMDLINE_LINUX</tt>:
+    <pre>$ grep -E '^\s*GRUB_CMDLINE_LINUX=' /etc/default/grub</pre>
+    Verify no <tt>linux</tt> line in <tt>/boot/grub2/grub.cfg</tt> is missing either parameter:
+    <pre>$ grep -E '^\s*linux' /boot/grub2/grub.cfg | grep -v '/boot/memtest86+.bin' | grep -vE 'apparmor=1.*security=apparmor|security=apparmor.*apparmor=1'</pre>

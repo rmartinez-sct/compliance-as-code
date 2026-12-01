@@ -1,0 +1,20 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Ensure pam_unix.so in /etc/pam.d/login uses try_first_pass.") }}}
+    <criteria>
+      <criterion test_ref="test_custom_pam_login_try_first_pass_suse" comment="All auth required pam_unix.so lines in /etc/pam.d/login include try_first_pass"/>
+    </criteria>
+  </definition>
+
+  <!-- Pasa si NO existe ninguna línea que incumpla -->
+  <ind:textfilecontent54_test check="all" check_existence="none_exist" id="test_custom_pam_login_try_first_pass_suse" version="1" comment="Check that no auth required pam_unix.so line in /etc/pam.d/login is missing try_first_pass">
+    <ind:object object_ref="obj_custom_pam_login_try_first_pass_suse"/>
+  </ind:textfilecontent54_test>
+
+  <!-- Busca líneas auth required pam_unix.so que NO contengan try_first_pass -->
+  <ind:textfilecontent54_object id="obj_custom_pam_login_try_first_pass_suse" version="1">
+    <ind:filepath>/etc/pam.d/login</ind:filepath>
+    <ind:pattern operation="pattern match">^\s*auth\s+required\s+pam_unix\.so(?!(?:.*\btry_first_pass\b)).*$</ind:pattern>
+    <ind:instance datatype="int" operation="greater than or equal">1</ind:instance>
+  </ind:textfilecontent54_object>
+</def-group>

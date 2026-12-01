@@ -97,5 +97,6 @@ rules:
 - harden_sshd_ciphers_openssh_conf_crypto_policy
 - harden_sshd_crypto_policy
 - harden_sshd_macs_openssh_conf_crypto_policy
+- custom_sshd_include_config_d
 templates:
 - sshd_lineinfile
