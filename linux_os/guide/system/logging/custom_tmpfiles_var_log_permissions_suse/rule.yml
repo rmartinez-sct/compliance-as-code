@@ -1,0 +1,21 @@
+documentation_complete: true
+
+title: 'Configure /var/log permissions in /usr/lib/tmpfiles.d/systemd-suse.conf (Custom SUSE)'
+
+description: |-
+    Ensure that <tt>/usr/lib/tmpfiles.d/systemd-suse.conf</tt> contains active
+    (uncommented) entries with <tt>0640</tt> permissions for <tt>/var/log/wtmp</tt>,
+    <tt>/var/log/btmp</tt>, <tt>/var/log/lastlog</tt>, <tt>/var/log/boot.msg</tt>,
+    <tt>/var/log/boot.omsg</tt>, and <tt>/var/log/*</tt>.
+
+rationale: |-
+    Enforcing restrictive default permissions (<tt>0640</tt>) on log files via
+    <tt>systemd-tmpfiles</tt> prevents unauthorized access to system logs.
+
+severity: medium
+
+ocil_clause: 'any required /var/log entry is missing, commented, or does not use 0640 in /usr/lib/tmpfiles.d/systemd-suse.conf'
+
+ocil: |-
+    Run the following command to verify all six entries are active and set to <tt>0640</tt>:
+    <pre>$ grep -E '^\s*f\s+/var/log/(\*|wtmp|btmp|lastlog|boot\.msg|boot\.omsg)\s+' /usr/lib/tmpfiles.d/systemd-suse.conf</pre>

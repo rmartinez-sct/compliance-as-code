@@ -6,6 +6,9 @@ description: |-
     Perfil de bastionado F2_rsi ordenado por controles CIS.
 
 selections:
+    # Instalaciones necesarias
+    - aa_custom_package_openscap_engine_sce_installed
+
     # 1.1.2.1.2 [P1] [Fase2] Ensure nodev option set on /tmp partition
     - mount_option_tmp_nodev
 
@@ -33,7 +36,7 @@ selections:
     - sysctl_kernel_randomize_va_space
 
     # 1.5.1.6 [P1] [Fase2] Ensure no unconfined services exist (marcada en amarillo en Excel)
-    - selinux_confinement_of_daemons
+    #- selinux_confinement_of_daemons
 
     # 1.7.4 [P1] Ensure access to /etc/motd is configured
     - file_permissions_etc_motd

@@ -122,3 +122,4 @@ selections:
     # ---------------------------Pruebas con la regla Ensure system accounts are secured ------------------------------- 
     - no_password_auth_for_systemaccounts 
     #- accounts_no_uid_except_zero 
+    - aa_custom_package_openscap_engine_sce_installed

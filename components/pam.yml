@@ -239,5 +239,7 @@ rules:
 - custom_system_accounts_nologin_suse
 - custom_pam_login_try_first_pass_suse
 - custom_tmpfiles_var_log_permissions
+- aa_custom_package_openscap_engine_sce_installed
+- custom_tmpfiles_var_log_permissions_suse
 templates:
 - pam_options

@@ -107,3 +107,4 @@ selections:
     - accounts_user_interactive_home_directory_exists
     - no_shelllogin_for_systemaccounts
     - custom_tmpfiles_var_log_permissions
+    - aa_custom_package_openscap_engine_sce_installed

@@ -8,6 +8,9 @@ description: |-
     PAM modificados manualmente.
 
 selections:
+    # Instalaciones obligatorias 
+    - aa_custom_package_openscap_engine_sce_installed
+
     # 1.1.2.1.2 [Fase2] Ensure nodev option set on /tmp partition
     - mount_option_tmp_nodev
 

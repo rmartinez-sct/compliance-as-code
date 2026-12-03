@@ -1,0 +1,19 @@
+documentation_complete: true
+
+title: 'Install openscap-engine-sce Package (Custom)'
+
+description: |-
+    The <tt>openscap-engine-sce</tt> package provides the Script Check Engine (SCE)
+    required to evaluate custom script-based compliance rules.
+
+rationale: |-
+    Without <tt>openscap-engine-sce</tt>, custom SCE checks cannot be executed and
+    will report as <tt>notchecked</tt>.
+
+severity: high
+
+ocil_clause: 'the openscap-engine-sce package is not installed'
+
+ocil: |-
+    Run the following command to verify the package is installed:
+    <pre>$ rpm -q openscap-engine-sce</pre>

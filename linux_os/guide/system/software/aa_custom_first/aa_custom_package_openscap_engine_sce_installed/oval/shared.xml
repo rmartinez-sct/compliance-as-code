@@ -1,0 +1,16 @@
+<def-group>
+  <definition class="compliance" id="{{{ rule_id }}}" version="1">
+    {{{ oval_metadata("Package openscap-engine-sce should be installed") }}}
+    <criteria>
+      <criterion comment="package openscap-engine-sce is installed" test_ref="test_aa_custom_package_openscap_engine_sce_installed" />
+    </criteria>
+  </definition>
+
+  <linux:rpminfo_test check="all" check_existence="all_exist" id="test_aa_custom_package_openscap_engine_sce_installed" version="1" comment="package openscap-engine-sce is installed">
+    <linux:object object_ref="obj_aa_custom_package_openscap_engine_sce_installed" />
+  </linux:rpminfo_test>
+
+  <linux:rpminfo_object id="obj_aa_custom_package_openscap_engine_sce_installed" version="1">
+    <linux:name>openscap-engine-sce</linux:name>
+  </linux:rpminfo_object>
+</def-group>

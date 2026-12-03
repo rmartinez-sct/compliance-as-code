@@ -158,3 +158,4 @@ selections:
     - zz_custom_pam_enforce_order
     - custom_pam_login_try_first_pass_suse
     - aa_custom_nscd_disable_passwd_group_cache
+    - custom_tmpfiles_var_log_permissions_suse

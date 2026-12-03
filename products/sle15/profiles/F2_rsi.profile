@@ -80,6 +80,7 @@ selections:
 
     # 4.2.3 [P3] [Fase2] Ensure permissions on all logfiles are configured
     - custom_var_log_security_recursive_suse
+    - custom_tmpfiles_var_log_permissions_suse
 
     # 5.1.3 [P2] [Fase2] Ensure permissions on /etc/cron.hourly are configured (SUSE15)
     - file_groupowner_cron_hourly
